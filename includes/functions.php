@@ -515,7 +515,7 @@ function getRaceHeroImage($race) {
         'Mexico' => 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?q=80&w=2070&auto=format&fit=crop',
         'Brazil' => '/assets/heroes/brazil.webp',
         'Las vegas' => '/assets/heroes/las-vegas.webp',
-        'Qatar' => 'https://images.unsplash.com/photo-1511222409051-bd12c6686146?q=80&w=2070&auto=format&fit=crop',
+        'Qatar' => '/assets/heroes/qatar.webp',
         'Abu Dhabi' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2070&auto=format&fit=crop',
         'Abu dhabi' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2070&auto=format&fit=crop',
     ];
