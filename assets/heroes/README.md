@@ -1,5 +1,7 @@
 # Race banners
 
+`season-complete.svg` is an original decorative chequered-flag graphic for the end-of-season banner. The 2026 closing message and 2027 invitation are accessible HTML text, styled by `css/season-banner.css`.
+
 `austin.webp` is the Austin race photograph linked by Formula 1's 2026 United States GP page (2025 event photography), retrieved on 2026-10-12:
 
 https://www.formula1.com/en/racing/2026/united-states

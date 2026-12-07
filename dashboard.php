@@ -173,6 +173,7 @@ if ($cr) $completedRaces = (int)$cr->fetch_assoc()['c'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — Paddock Picks</title>
     <link rel="stylesheet" href="css/gaming-style.css">
+    <link rel="stylesheet" href="/css/season-banner.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -310,6 +311,9 @@ if ($cr) $completedRaces = (int)$cr->fetch_assoc()['c'];
     <div style="display:flex;flex-direction:column;gap:12px;">
 
         <!-- Hero Race Display -->
+        <?php if (!$nextRace): ?>
+        <?php require __DIR__ . '/includes/season-banner.php'; ?>
+        <?php else: ?>
         <div class="hero-display">
             <div class="hero-bg" style="background-image:url('<?php echo htmlspecialchars(getRaceHeroImage($nextRace ?? ''), ENT_QUOTES); ?>'),url('/assets/heroes/fallback.svg');"></div>
             <div class="hero-overlay"></div>
@@ -349,11 +353,10 @@ if ($cr) $completedRaces = (int)$cr->fetch_assoc()['c'];
                     <span class="hero-price-new" style="color:var(--accent-red);">Locked</span>
                 </div>
                 <?php endif; ?>
-                <?php else: ?>
-                <div style="padding:40px 0;color:var(--text-muted);">Season completed</div>
                 <?php endif; ?>
             </div>
         </div>
+        <?php endif; ?>
 
         <!-- Stats Row (4 mini cards) -->
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">

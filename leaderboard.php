@@ -38,6 +38,7 @@ if ($showRaceLeaderboard) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Standings — <?php echo SITE_NAME; ?></title>
+    <link rel="stylesheet" href="/css/season-banner.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -130,16 +131,12 @@ if ($showRaceLeaderboard) {
     <main class="page">
 
         <?php
-        $heroImg = 'https://images.unsplash.com/photo-1678919225767-c2d4dff33ab4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fGVufHx8fA%3D%3D';
         $title = $showRaceLeaderboard ? ($selectedRaceInfo['country'] ?? 'Race').' GP' : 'Championship Standings';
         $subtitle = $showRaceLeaderboard ? 'Results for '.htmlspecialchars($selectedRaceInfo['country'] ?? '').' GP' : 'The fastest predictors in the paddock';
         ?>
 
         <!-- HERO -->
-        <div class="hero">
-            <div class="hero-bg" style="background-image:url('<?php echo $heroImg; ?>')"></div>
-            <div class="hero-overlay"></div>
-        </div>
+        <?php require __DIR__ . '/includes/season-banner.php'; ?>
 
         <!-- RACE INFO -->
         <div class="race-info">

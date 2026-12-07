@@ -17,6 +17,7 @@ if (!$user) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paddock Picks</title>
+<link rel="stylesheet" href="/css/season-banner.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -313,6 +314,17 @@ const getAvatarUrl = (style, seed) => {
 
 const I = ({ n, s }) => React.createElement('i', { className: 'fa-solid fa-' + n, style: s });
 
+const SeasonBanner = () => (
+  <section className="season-banner" aria-label="Season complete">
+    <div className="season-banner-copy">
+      <div className="season-banner-kicker">2026 season complete</div>
+      <h2>See you on the grid<br />in <span>2027.</span></h2>
+      <p>Come back soon for the 2027 F1 Scanerrific season.</p>
+      <p className="season-banner-thanks">Thanks for every prediction. What a season.</p>
+    </div>
+  </section>
+);
+
 // Keep a local image underneath each photo, including while loading or on failure.
 const RaceHeroBackground = ({ src, position = 'center' }) => (
   <div className="hero-bg" style={{
@@ -493,10 +505,10 @@ const Dashboard = ({ onNav }) => {
     <div className="page">
 
       {/* ===== HERO (just image) ===== */}
-      <div className="hero">
+      {nr ? <div className="hero">
         <RaceHeroBackground src={heroBg} />
         <div className="hero-overlay"></div>
-      </div>
+      </div> : <SeasonBanner />}
 
       {/* ===== RACE INFO (below hero) ===== */}
       {nr && <div className="race-info">
@@ -952,6 +964,7 @@ const LeaderboardPage = () => {
 
   return (
     <div className="page" style={{maxWidth:800}}>
+      <SeasonBanner />
       <div className="anim" style={{textAlign:'center',marginBottom:'32px'}}>
         <div style={{fontSize:'11px',fontWeight:'700',textTransform:'uppercase',letterSpacing:'0.12em',color:'var(--primary)',marginBottom:'6px'}}>Season 2026</div>
         <h1 style={{fontSize:'32px',fontWeight:'900',letterSpacing:'-0.02em',marginBottom:'4px'}}>Championship <span style={{background:'linear-gradient(135deg,var(--primary),#8B0000)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>Standings</span></h1>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="1600" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#171820"/><stop offset="1" stop-color="#451522"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="#171820"/><stop offset=".65" stop-color="#171820" stop-opacity=".25"/><stop offset="1" stop-color="#171820" stop-opacity="0"/></linearGradient>
+    <pattern id="checks" width="100" height="100" patternUnits="userSpaceOnUse"><path fill="#efe8dd" d="M0 0h50v50H0zM50 50h50v50H50z"/><path fill="#262630" d="M50 0h50v50H50zM0 50h50v50H0z"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v500H0z"/>
+  <path stroke="#c41e3a" stroke-width="2" opacity=".5" d="M780 500 1130 0M805 500 1155 0M830 500 1180 0"/>
+  <path fill="url(#checks)" d="M1110-100h600v750h-600z" transform="rotate(24 1350 250)" opacity=".75"/>
+  <path fill="url(#fade)" d="M0 0h1600v500H0z"/>
+  <path fill="#c9a96e" d="M0 496h1600v4H0z"/>
+</svg>

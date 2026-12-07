@@ -1,0 +1,9 @@
+.season-banner{position:relative;isolation:isolate;overflow:hidden;min-height:280px;padding:40px 36px;display:flex;align-items:center;background:#171820 url('/assets/heroes/season-complete.svg') center/cover no-repeat;color:#fff;margin-bottom:24px}
+.season-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,24,32,.3),transparent)}
+.season-banner-copy{max-width:650px}
+.season-banner-kicker{font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#dfc593;margin-bottom:14px}
+.season-banner h2{font-family:Inter,Arial,sans-serif;font-size:clamp(32px,5vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:#fff;margin:0 0 16px}
+.season-banner h2 span{color:#dfc593}
+.season-banner p{font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.7;color:#e1dee0;margin:0;max-width:440px}
+.season-banner .season-banner-thanks{margin-top:8px;color:#bdb7bd;font-size:12px}
+@media(max-width:600px){.season-banner{min-height:300px;padding:28px 22px;background-position:35% center}.season-banner::before{background:rgba(23,24,32,.5)}.season-banner-copy{max-width:360px}.season-banner p{font-size:13px}}
