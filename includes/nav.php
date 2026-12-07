@@ -48,7 +48,7 @@ $_navLinks = [
       <a href="logout.php" class="pp-pill" title="Sign Out"><i class="fa-solid fa-sign-out-alt"></i></a>
     </div>
   <?php else: ?>
-    <a href="index.php" class="pp-pill pp-active" data-spa-hash="dashboard"><i class="fa-solid fa-grip"></i><span class="pp-label">Dashboard</span></a>
+    <a href="index.php#dashboard" class="pp-pill pp-active" data-spa-hash="dashboard"><i class="fa-solid fa-grip"></i><span class="pp-label">Dashboard</span></a>
     <a href="leaderboard.php" class="pp-pill"><i class="fa-solid fa-trophy"></i><span class="pp-label">Standings</span></a>
     <div class="pp-right-pills">
       <a href="login.php" class="pp-pill">Log In</a>

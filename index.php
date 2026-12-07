@@ -559,7 +559,7 @@ const Dashboard = ({ onNav }) => {
         </div>
 
         {/* LAST RACE */}
-        {data.lastRace && (
+        {nr && data.lastRace && (
           <a href={'#results?race_id='+data.lastRace.id} onClick={(e)=>{e.preventDefault();onNav('results?race_id='+data.lastRace.id)}}
             style={{display:'flex',alignItems:'center',gap:12,padding:'14px 18px',background:'var(--surface)',cursor:'pointer',textDecoration:'none'}}>
             <div style={{width:36,height:36,fontSize:20,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>{data.lastRace.flag}</div>
@@ -734,7 +734,7 @@ const Dashboard = ({ onNav }) => {
 
           {/* Upcoming */}
           <div style={{background:'var(--surface)',padding:'16px'}}>
-            <div className="ch" style={{marginBottom:12}}><I n="calendar-alt" /><span>Upcoming</span></div>
+            <div className="ch" style={{marginBottom:12}}><I n="calendar-alt" /><span>{nr ? 'Upcoming' : 'Season complete'}</span></div>
             {data.upcomingRaces?.length > 0 ? data.upcomingRaces.map((r,i) => (
               <div key={i} style={{display:'flex',alignItems:'center',gap:10,padding:'8px 0',borderBottom:i<data.upcomingRaces.length-1?'1px solid var(--border-light)':'none',opacity:r.unlocked?1:0.45}}>
                 <div style={{fontSize:20,width:28,textAlign:'center',flexShrink:0}}>{r.flag}</div>
@@ -747,7 +747,7 @@ const Dashboard = ({ onNav }) => {
                   : <span className="badge badge-gray" style={{fontSize:10}}>Locked</span>}
               </div>
             )) : (
-              <div style={{textAlign:'center',padding:'16px 0',color:'var(--text3)',fontSize:13}}>Season complete</div>
+              <div style={{textAlign:'center',padding:'16px 0',color:'var(--text3)',fontSize:13}}>No more races in 2026. See you in 2027.</div>
             )}
           </div>
 
@@ -814,7 +814,7 @@ const Dashboard = ({ onNav }) => {
                 ) : (
                   <div style={{textAlign:'center',padding:'20px 0',color:'var(--text3)',fontSize:12}}>
                     <I n="trophy" style={{fontSize:24,color:'var(--text3)',marginBottom:6}} /><br />
-                    No trophies yet — start predicting!
+                    {nr ? 'No trophies yet — start predicting!' : 'Come back for more predictions in 2027.'}
                   </div>
                 )}
               </div>
@@ -824,7 +824,7 @@ const Dashboard = ({ onNav }) => {
         </div>
 
         {/* PROMO ROW (4 items) */}
-        <div className="r-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:'1px',background:'var(--border)'}}>
+        {nr && <div className="r-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr 1fr',gap:'1px',background:'var(--border)'}}>
           <div style={{background:'var(--surface)',padding:'10px 12px',display:'flex',alignItems:'center',gap:10}}>
             <I n="star" style={{color:'var(--accent)',fontSize:14}} />
             <span style={{fontSize:11,color:'var(--text2)',lineHeight:1.3}}>Make picks before deadline</span>
@@ -842,7 +842,7 @@ const Dashboard = ({ onNav }) => {
             <span style={{fontSize:11,color:'var(--text2)',lineHeight:1.3}}>Add to Calendar</span>
             <a href="calendar.php" target="_blank" className="btn btn-sm btn-outline" style={{fontSize:9,marginLeft:'auto',whiteSpace:'nowrap'}}><I n="download" /> .ics</a>
           </div>
-        </div>
+        </div>}
 
         {/* SCANERRIFIC */}
         {(()=>{
@@ -897,7 +897,7 @@ const Dashboard = ({ onNav }) => {
 
       {/* ===== FLOATING ACTIONS ===== */}
       <div className="float-actions">
-        <button className="float-btn" onClick={()=>onNav('predict')}><I n="pencil-alt" /></button>
+        {nr && <button className="float-btn" onClick={()=>onNav('predict')}><I n="pencil-alt" /></button>}
         <button className="float-btn" onClick={()=>window.location.reload()}><I n="sync" /></button>
       </div>
 
@@ -2600,7 +2600,7 @@ const NewsPage = ({ onNav }) => {
 };
 
 const App = () => {
-  const [page, setPage] = useState('dashboard');
+  const [page, setPage] = useState(() => window.location.hash.slice(1) || 'dashboard');
   const [user, setUser] = useState(null);
   const [showLogin, setShowLogin] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -2614,15 +2614,33 @@ const App = () => {
 
   useEffect(() => {
     checkAuth();
-    const h = window.location.hash.replace('#','');
-    if (h) setPage(h);
-    window.addEventListener('hashchange', () => {
-      const h2 = window.location.hash.replace('#','');
-      if (h2) setPage(h2);
-    });
+    const syncPage = () => {
+      setPage(window.location.hash.slice(1) || 'dashboard');
+      window.scrollTo(0, 0);
+    };
+    // The shared PHP navigation lives outside React. Handle its SPA links
+    // explicitly so Dashboard always selects the dashboard, even on repeat clicks.
+    const navClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[data-spa-hash]');
+      if (!link || !link.dataset.spaHash) return;
+      event.preventDefault();
+      const target = link.dataset.spaHash;
+      setPage(target);
+      window.location.hash = target;
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', syncPage);
+    document.addEventListener('click', navClick);
+    return () => {
+      window.removeEventListener('hashchange', syncPage);
+      document.removeEventListener('click', navClick);
+    };
   }, []);
 
-  const handleNav = (p) => { setPage(p); window.location.hash = p; };
+  useEffect(() => { window.scrollTo(0, 0); }, [page]);
+
+  const handleNav = (p) => { setPage(p); window.location.hash = p; window.scrollTo(0, 0); };
   const handleAuth = () => { setShowLogin(false); checkAuth(); };
 
   const getPageName = () => page.split('?')[0];
